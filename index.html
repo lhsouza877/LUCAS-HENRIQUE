@@ -315,10 +315,52 @@
       background: linear-gradient(180deg, rgba(12, 32, 49, .54), rgba(7, 24, 39, 0));
     }
 
+    .project-carousel-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .carousel-control {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .035);
+      color: var(--cyan);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .carousel-control:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: rgba(49, 217, 232, .1);
+    }
+
+    .carousel-control:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .carousel-control:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
     .project-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
+      grid-auto-columns: min(48%, 520px);
+      grid-auto-flow: column;
+      gap: 17px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      padding: 2px 2px 16px;
+      scroll-snap-type: x mandatory;
+      scrollbar-color: var(--cyan) rgba(255, 255, 255, .08);
+      scrollbar-width: thin;
     }
 
     .project {
@@ -326,19 +368,21 @@
       border: 1px solid var(--line);
       border-radius: 17px;
       background: var(--surface);
+      scroll-snap-align: start;
     }
 
     .project-image {
       position: relative;
       display: block;
+      overflow: hidden;
       background: #102a3e;
       cursor: zoom-in;
     }
 
     .project-image img {
+      display: block;
       width: 100%;
       height: auto;
-      object-fit: contain;
     }
 
     .project-image::after {
@@ -530,7 +574,6 @@
       .hero { min-height: auto; gap: 35px; grid-template-columns: 1.1fr .9fr; }
       .portrait { height: 360px; }
       .service-grid { grid-template-columns: repeat(2, 1fr); }
-      .project-grid { grid-template-columns: minmax(0, 1fr); }
       .about-grid { gap: 30px; }
       .experience-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -551,9 +594,9 @@
       .section { padding-block: 66px; }
       .section-heading { align-items: start; flex-direction: column; gap: 12px; }
       .section-heading p { margin-bottom: 0; }
-      .service-grid, .project-grid { grid-template-columns: 1fr; }
+      .service-grid { grid-template-columns: 1fr; }
+      .project-grid { grid-auto-columns: min(88%, 330px); }
       .service { min-height: auto; }
-      .project:last-child { grid-column: auto; }
       .about-grid { grid-template-columns: 1fr; gap: 22px; }
       .about-copy { padding: 22px; }
       .experience { margin-top: 38px; padding-top: 25px; }
@@ -600,7 +643,7 @@
       </div>
 
       <div class="portrait-card">
-        <img class="portrait" src="lucas.jpg" alt="Lucas Henrique, técnico de automação e TI">
+        <img class="portrait" src="assets/lucas.jpg" alt="Lucas Henrique, técnico de automação e TI">
         <div class="portrait-caption">
           <div><strong>Lucas Henrique</strong><span>Técnico de Automação</span></div>
           <span class="tag">Industrial · Web · TI</span>
@@ -661,49 +704,55 @@
           <p>Exemplos de telas e soluções desenvolvidas para visualização e acompanhamento de processos industriais.</p>
         </div>
 
-        <div class="project-grid">
-          <article class="project">
-            <a class="project-image" href="monitoramento-energia.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir captura de monitoramento de energia em tamanho original">
-              <img src="monitoramento-energia.png" alt="Painel industrial de monitoramento e totalização de energia">
-            </a>
-            <div class="project-copy">
-              <span class="project-label">Energia</span>
-              <h3>Monitoramento e totalização</h3>
-              <p>Painel de acompanhamento de energia, medições por área e tendências de consumo.</p>
-            </div>
-          </article>
-          <article class="project">
-            <a class="project-image" href="graficos-processo.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir captura dos gráficos de processo em tamanho original">
-              <img src="graficos-processo.png" alt="Gráficos de variáveis de processo industrial">
-            </a>
-            <div class="project-copy">
-              <span class="project-label">Supervisão</span>
-              <h3>Gráficos de processo</h3>
-              <p>Tendências para visualização de variáveis e acompanhamento das etapas de moagem e secagem.</p>
-            </div>
-          </article>
-          <article class="project">
-            <a class="project-image" href="painel-producao.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir captura do painel de produção em tamanho original">
-              <img src="painel-producao.png" alt="Painel industrial com indicadores de produtividade e produção">
-            </a>
-            <div class="project-copy">
-              <span class="project-label">Produção</span>
-              <h3>Indicadores operacionais</h3>
-              <p>Telas de produtividade, total produzido, turnos e status de produção.</p>
-            </div>
-          </article>
-          <article class="project">
-            <a class="project-image" href="analise-vibracao-temperatura.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir captura da análise on-line de vibração e temperatura em tamanho original">
-              <img src="analise-vibracao-temperatura.png" alt="Sistema industrial com análise on-line de vibração e temperatura de motores">
-            </a>
-            <div class="project-copy">
-              <span class="project-label">Monitoramento on-line</span>
-              <h3>Análise de vibração e temperatura</h3>
-              <p>Acompanhamento de vibração e temperatura de motores por indicadores e gráficos para visualizar o comportamento dos equipamentos.</p>
-            </div>
-          </article>
+        <div class="project-carousel" role="region" aria-label="Carrossel de trabalhos realizados">
+          <div class="project-carousel-controls" aria-label="Controles do carrossel">
+            <button class="carousel-control" type="button" aria-label="Mostrar trabalhos anteriores" data-carousel-prev disabled>←</button>
+            <button class="carousel-control" type="button" aria-label="Mostrar próximos trabalhos" data-carousel-next>→</button>
+          </div>
+          <div class="project-grid" role="list" aria-label="Trabalhos realizados" tabindex="0">
+            <article class="project" role="listitem">
+              <a class="project-image" href="assets/trabalhos/graficos-processo.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir captura dos gráficos de processo em tamanho original">
+                <img src="assets/trabalhos/graficos-processo.png" alt="Gráficos de variáveis de processo industrial">
+              </a>
+              <div class="project-copy">
+                <span class="project-label">Supervisão</span>
+                <h3>Gráficos de processo</h3>
+                <p>Tendências para visualização de variáveis e acompanhamento das etapas de moagem e secagem.</p>
+              </div>
+            </article>
+            <article class="project" role="listitem">
+              <a class="project-image" href="assets/trabalhos/monitoramento-energia.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir captura de monitoramento de energia em tamanho original">
+                <img src="assets/trabalhos/monitoramento-energia.png" alt="Painel industrial de monitoramento e totalização de energia">
+              </a>
+              <div class="project-copy">
+                <span class="project-label">Energia</span>
+                <h3>Monitoramento e totalização</h3>
+                <p>Painel de acompanhamento de energia, medições por área e tendências de consumo.</p>
+              </div>
+            </article>
+            <article class="project" role="listitem">
+              <a class="project-image" href="assets/trabalhos/analise-vibracao-temperatura.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir captura da análise on-line de vibração e temperatura em tamanho original">
+                <img src="assets/trabalhos/analise-vibracao-temperatura.png" alt="Sistema industrial com análise on-line de vibração e temperatura de motores">
+              </a>
+              <div class="project-copy">
+                <span class="project-label">Monitoramento on-line</span>
+                <h3>Análise de vibração e temperatura</h3>
+                <p>Acompanhamento de vibração e temperatura de motores por indicadores e gráficos para visualizar o comportamento dos equipamentos.</p>
+              </div>
+            </article>
+            <article class="project" role="listitem">
+              <a class="project-image" href="assets/trabalhos/painel-producao.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir captura do painel de produção em tamanho original">
+                <img src="assets/trabalhos/painel-producao.png" alt="Painel industrial com indicadores de produtividade e produção">
+              </a>
+              <div class="project-copy">
+                <span class="project-label">Produção</span>
+                <h3>Indicadores operacionais</h3>
+                <p>Telas de produtividade, total produzido, turnos e status de produção.</p>
+              </div>
+            </article>
+          </div>
+          <p class="preview-note"><span aria-hidden="true">↗</span> Use as setas ou deslize para ver os trabalhos. Clique em uma imagem para ampliá-la.</p>
         </div>
-        <p class="preview-note"><span aria-hidden="true">↗</span> Identificadores, leituras numéricas e datas foram ocultados nas capturas; clique para ampliar.</p>
       </div>
     </section>
 
@@ -774,5 +823,29 @@
   </footer>
 
   <a class="whatsapp-float" href="https://wa.me/5591982487263?text=Ol%C3%A1%2C%20Lucas!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Solicitar orçamento pelo WhatsApp">↗</a>
+  <script>
+    document.querySelectorAll(".project-carousel").forEach((carousel) => {
+      const track = carousel.querySelector(".project-grid");
+      const previous = carousel.querySelector("[data-carousel-prev]");
+      const next = carousel.querySelector("[data-carousel-next]");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const updateControls = () => {
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        previous.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft >= maxScroll - 1;
+      };
+
+      previous.addEventListener("click", () => {
+        track.scrollBy({ left: -track.clientWidth * 0.85, behavior: reducedMotion ? "auto" : "smooth" });
+      });
+      next.addEventListener("click", () => {
+        track.scrollBy({ left: track.clientWidth * 0.85, behavior: reducedMotion ? "auto" : "smooth" });
+      });
+      track.addEventListener("scroll", updateControls, { passive: true });
+      window.addEventListener("resize", updateControls);
+      updateControls();
+    });
+  </script>
 </body>
 </html>
