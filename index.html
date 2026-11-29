@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/jpeg" href="marca.jpg">
   <meta name="theme-color" content="#071827">
   <meta name="description" content="Lucas Henrique: técnico de automação e TI. Soluções industriais, monitoramento de energia, sistemas e aplicações web. Solicite um orçamento pelo WhatsApp.">
   <title>Lucas Henrique | Automação, Tecnologia e Sistemas</title>
@@ -69,14 +70,10 @@
     }
 
     .brand-mark {
-      display: grid;
       width: 38px;
-      aspect-ratio: 1;
-      place-items: center;
-      border: 1px solid rgba(49, 217, 232, .55);
+      height: 38px;
       border-radius: 12px;
-      color: var(--cyan);
-      font-size: .85rem;
+      object-fit: contain;
     }
 
     .nav-links {
@@ -119,6 +116,10 @@
       border-color: var(--line);
       background: rgba(255, 255, 255, .035);
       color: var(--ink);
+    }
+
+    .hero-background {
+      background: linear-gradient(rgba(7, 24, 39, .82), rgba(7, 24, 39, .82)), url("marca.jpg") center / cover no-repeat;
     }
 
     .hero {
@@ -618,7 +619,7 @@
   <header class="topbar">
     <nav class="nav wrap" aria-label="Navegação principal">
       <a class="brand" href="#inicio" aria-label="Lucas Henrique, início">
-        <span class="brand-mark" aria-hidden="true">LH</span>
+        <img class="brand-mark" src="marca.jpg" alt="">
         <span>Lucas Henrique</span>
       </a>
       <div class="nav-links">
@@ -630,6 +631,7 @@
   </header>
 
   <main>
+    <div class="hero-background">
     <section class="hero wrap" id="inicio">
       <div>
         <span class="eyebrow">Tecnologia que move processos</span>
@@ -650,6 +652,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <section class="section wrap" id="servicos">
       <div class="section-heading">
