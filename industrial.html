@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/jpeg" href="marca.jpg">
-  <meta name="theme-color" content="#071827">
+  <meta name="theme-color" content="#f3f6f9">
   <meta name="description" content="Lucas Henrique: técnico de automação e TI. Soluções industriais, monitoramento de energia, sistemas e aplicações web. Solicite um orçamento pelo WhatsApp.">
   <title>Lucas Henrique | Automação, Tecnologia e Sistemas</title>
   <style>
     :root {
-      color-scheme: dark;
-      --ink: #f3f8fc;
-      --muted: #a7bac9;
-      --surface: #0c2031;
-      --surface-light: #102a3e;
-      --line: rgba(165, 203, 224, .16);
-      --cyan: #31d9e8;
+      color-scheme: light;
+      --ink: #0b1d35;
+      --muted: #40576a;
+      --surface: #ffffff;
+      --surface-light: #edf4f9;
+      --line: rgba(24, 73, 108, .18);
+      --cyan: #0069a6;
       --blue: #078bd0;
-      --green: #39d89a;
-      --page: #071827;
+      --green: #16835d;
+      --page: #f3f6f9;
       --content: 1160px;
     }
 
@@ -29,7 +29,7 @@
     body {
       margin: 0;
       background:
-        radial-gradient(ellipse at 82% 10%, rgba(0, 151, 196, .14), transparent 34rem),
+        radial-gradient(ellipse at 82% 10%, rgba(0, 151, 196, .07), transparent 34rem),
         var(--page);
       color: var(--ink);
       font: 16px/1.6 "Segoe UI", Arial, sans-serif;
@@ -48,7 +48,7 @@
       z-index: 5;
       top: 0;
       border-bottom: 1px solid var(--line);
-      background: rgba(7, 24, 39, .88);
+      background: rgba(250, 252, 254, .94);
       backdrop-filter: blur(14px);
     }
 
@@ -100,8 +100,8 @@
       padding: 0 19px;
       border: 1px solid transparent;
       border-radius: 12px;
-      background: linear-gradient(110deg, #00a7bd, #078bd0);
-      color: #041520;
+      background: linear-gradient(110deg, #006ba8, #155ac4);
+      color: #ffffff;
       font-weight: 750;
       text-decoration: none;
       transition: transform .2s ease, box-shadow .2s ease;
@@ -112,14 +112,16 @@
       box-shadow: 0 10px 28px rgba(0, 174, 202, .2);
     }
 
+    .nav-links .button { color: #ffffff; }
+
     .button.secondary {
       border-color: var(--line);
-      background: rgba(255, 255, 255, .035);
+      background: #ffffff;
       color: var(--ink);
     }
 
     .hero-background {
-      background: linear-gradient(rgba(7, 24, 39, .82), rgba(7, 24, 39, .82)), url("marca.jpg") center / cover no-repeat;
+      background: linear-gradient(rgba(246, 249, 252, .94), rgba(246, 249, 252, .94)), url("marca.jpg") center / cover no-repeat;
     }
 
     .hero {
@@ -197,7 +199,7 @@
       align-items: center;
       gap: 9px;
       margin-top: 25px;
-      color: #c2d2dd;
+      color: var(--muted);
       font-size: .9rem;
     }
 
@@ -206,7 +208,7 @@
       aspect-ratio: 1;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 14px rgba(57, 216, 154, .7);
+      box-shadow: 0 0 14px rgba(22, 131, 93, .3);
     }
 
     .portrait-card {
@@ -214,10 +216,10 @@
       width: min(100%, 400px);
       justify-self: center;
       padding: 13px;
-      border: 1px solid rgba(49, 217, 232, .28);
+      border: 1px solid var(--line);
       border-radius: 25px;
-      background: linear-gradient(150deg, rgba(20, 66, 88, .8), rgba(11, 32, 49, .92));
-      box-shadow: 0 25px 80px rgba(0, 0, 0, .28);
+      background: #ffffff;
+      box-shadow: 0 25px 80px rgba(19, 53, 78, .13);
     }
 
     .portrait {
@@ -241,7 +243,7 @@
 
     .tag {
       padding: 7px 10px;
-      border: 1px solid rgba(49, 217, 232, .25);
+      border: 1px solid rgba(0, 105, 166, .25);
       border-radius: 99px;
       color: var(--cyan) !important;
       font-size: .72rem !important;
@@ -288,13 +290,13 @@
       padding: 24px;
       border: 1px solid var(--line);
       border-radius: 17px;
-      background: linear-gradient(145deg, rgba(16, 42, 62, .94), rgba(10, 29, 45, .8));
+      background: linear-gradient(145deg, #ffffff, #f3f8fc);
       transition: border-color .2s ease, transform .2s ease;
     }
 
     .service:hover {
       transform: translateY(-3px);
-      border-color: rgba(49, 217, 232, .4);
+      border-color: rgba(0, 105, 166, .45);
     }
 
     .service-icon {
@@ -303,7 +305,7 @@
       aspect-ratio: 1;
       margin-bottom: 19px;
       place-items: center;
-      border: 1px solid rgba(49, 217, 232, .2);
+      border: 1px solid rgba(0, 105, 166, .2);
       border-radius: 13px;
       color: var(--cyan);
       font-size: 1.1rem;
@@ -313,7 +315,7 @@
     .service p { margin-bottom: 0; color: var(--muted); font-size: .92rem; }
 
     .portfolio {
-      background: linear-gradient(180deg, rgba(12, 32, 49, .54), rgba(7, 24, 39, 0));
+      background: linear-gradient(180deg, #eaf2f8, #f3f6f9);
     }
 
     .project-grid {
@@ -331,13 +333,11 @@
       background: var(--surface);
     }
 
-    .project-images { display: grid; gap: 2px; }
-
     .project-image {
       position: relative;
       display: block;
       overflow: hidden;
-      background: #102a3e;
+      background: #edf4f9;
       cursor: zoom-in;
     }
 
@@ -355,7 +355,7 @@
       border: 1px solid rgba(255, 255, 255, .18);
       border-radius: 8px;
       background: rgba(7, 24, 39, .9);
-      color: var(--ink);
+      color: #ffffff;
       content: "Ampliar captura ↗";
       font-size: .72rem;
     }
@@ -405,10 +405,10 @@
       padding: 27px 29px;
       border-left: 2px solid var(--cyan);
       border-radius: 0 14px 14px 0;
-      background: rgba(16, 42, 62, .58);
+      background: #eaf2f8;
     }
 
-    .about-copy p { margin-bottom: 15px; color: #c1d0db; }
+    .about-copy p { margin-bottom: 15px; color: var(--muted); }
     .about-copy p:last-child { margin-bottom: 0; }
 
     .specialties {
@@ -422,7 +422,7 @@
       padding: 7px 11px;
       border: 1px solid var(--line);
       border-radius: 99px;
-      color: #c1d0db;
+      color: var(--muted);
       font-size: .79rem;
     }
 
@@ -450,7 +450,7 @@
       padding: 19px;
       border: 1px solid var(--line);
       border-radius: 15px;
-      background: linear-gradient(145deg, rgba(16, 42, 62, .82), rgba(10, 29, 45, .72));
+      background: linear-gradient(145deg, #ffffff, #f3f8fc);
     }
 
     .experience-card span {
@@ -483,7 +483,7 @@
       justify-content: space-between;
       gap: 32px;
       padding: clamp(28px, 5vw, 50px);
-      border: 1px solid rgba(49, 217, 232, .23);
+      border: 1px solid rgba(0, 105, 166, .2);
       border-radius: 22px;
       background:
         radial-gradient(ellipse at 90% 15%, rgba(0, 171, 201, .16), transparent 55%),
@@ -695,14 +695,9 @@
               <h3>Seu motor apresentou uma falha que você só percebeu depois?</h3>
               <p>Reúna medições e gráficos de vibração em uma tela para acompanhar os equipamentos e apoiar o planejamento da manutenção.</p>
             </div>
-            <div class="project-images">
-              <a class="project-image" href="assets/trabalhos/tela-vibracao.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir tela de análise de vibração em tamanho original">
-                <img src="assets/trabalhos/tela-vibracao.png" alt="Tela de análise de vibração e temperatura de motores" loading="lazy">
-              </a>
-              <a class="project-image" href="assets/trabalhos/vibracao-exaustor.jpg" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagem de vibração do exaustor em tamanho original">
-                <img src="assets/trabalhos/vibracao-exaustor.jpg" alt="Gráfico e medições de vibração de exaustor" loading="lazy">
-              </a>
-            </div>
+            <a class="project-image" href="assets/trabalhos/tela-vibracao.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir tela de análise de vibração em tamanho original">
+              <img src="assets/trabalhos/tela-vibracao.png" alt="Tela de análise de vibração e temperatura de motores" loading="lazy">
+            </a>
           </article>
           <article class="project">
             <div class="project-copy">
@@ -720,8 +715,8 @@
               <h3>Mais visibilidade para seus processos.</h3>
               <p>Geração de gráficos de processo, contadores e instalação de semáforos para acompanhamento e sinalização da operação.</p>
             </div>
-            <a class="project-image" href="assets/trabalhos/graficos-processo.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagem de gráficos de processo em tamanho original">
-              <img src="assets/trabalhos/graficos-processo.png" alt="Gráficos de variáveis de processo industrial" loading="lazy">
+            <a class="project-image" href="assets/trabalhos/graficos-simulados.jpg" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagem de gráficos simulados em tamanho original">
+              <img src="assets/trabalhos/graficos-simulados.jpg" alt="Gráficos simulados de variáveis de processo" loading="lazy">
             </a>
           </article>
         </div>
