@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071827">
+  <meta name="description" content="Criação de sites, e-mail profissional, lojas on-line e cardápios digitais para o seu negócio.">
+  <link rel="icon" type="image/jpeg" href="marca.jpg">
+  <title>Serviços comerciais | Lucas Henrique</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3f8fc;
+      --muted: #b7cbd8;
+      --cyan: #31d9e8;
+      --line: rgba(165, 203, 224, .18);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #071827;
+      color: var(--ink);
+      font: 16px/1.6 "Segoe UI", Arial, sans-serif;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: #091d2c;
+    }
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 90px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; }
+    .nav-links a { color: var(--muted); font-size: .92rem; text-decoration: none; }
+    .nav-links a:hover { color: var(--cyan); }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      background: linear-gradient(110deg, #00a7bd, #078bd0);
+      color: #041520;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .button:hover { box-shadow: 0 10px 28px rgba(0, 174, 202, .25); }
+    a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+    .hero {
+      background: radial-gradient(ellipse at 85% 20%, rgba(0, 151, 196, .2), transparent 38rem);
+    }
+    .hero-grid, .feature-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 64px;
+    }
+    .hero-grid { min-height: 610px; padding-block: 80px; }
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--cyan);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 22px;
+      font-size: clamp(2.8rem, 5.3vw, 4.8rem);
+      line-height: 1.05;
+      letter-spacing: -.05em;
+    }
+    h1 span { color: var(--cyan); }
+    .lead { max-width: 560px; margin-bottom: 28px; color: var(--muted); font-size: 1.1rem; }
+    .image-frame {
+      padding: 12px;
+      border: 1px solid rgba(49, 217, 232, .25);
+      border-radius: 24px;
+      background: #102a3e;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, .25);
+    }
+    .image-frame img {
+      width: 100%;
+      border-radius: 14px;
+    }
+    .section { padding-block: 88px; }
+    .section-heading { max-width: 760px; margin-bottom: 36px; }
+    h2 {
+      margin-bottom: 16px;
+      font-size: clamp(2rem, 3.8vw, 3.3rem);
+      line-height: 1.12;
+      letter-spacing: -.035em;
+    }
+    .section-copy { color: var(--muted); font-size: 1.05rem; }
+    .services { border-top: 1px solid var(--line); }
+    .service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .service {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(145deg, #102a3e, #0a1d2d);
+    }
+    .service-number { color: var(--cyan); font-size: .8rem; font-weight: 750; letter-spacing: .1em; }
+    .service h3 { margin: 18px 0 8px; font-size: 1.25rem; line-height: 1.25; }
+    .service p { margin-bottom: 0; color: var(--muted); font-size: .95rem; }
+    .menu-section { background: #0a1e2e; }
+    .menu-image { max-width: 480px; }
+    .contact { text-align: center; }
+    .contact-panel {
+      padding: 50px 24px;
+      border: 1px solid rgba(49, 217, 232, .25);
+      border-radius: 24px;
+      background: linear-gradient(120deg, #103449, #0b2232);
+    }
+    .contact-panel p:not(.eyebrow) { color: var(--muted); }
+    footer { border-top: 1px solid var(--line); color: var(--muted); }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-block: 24px;
+      font-size: .9rem;
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .feature-grid { gap: 30px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 30px); }
+      .nav { min-height: 70px; padding-block: 12px; flex-wrap: wrap; }
+      .brand { font-size: .9rem; }
+      .nav-links { gap: 16px; }
+      .hero-grid, .feature-grid { grid-template-columns: 1fr; }
+      .hero-grid { min-height: auto; padding-block: 60px; }
+      .section { padding-block: 64px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .menu-image { max-width: none; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navegação principal">
+      <a class="brand" href="index.html">
+        <img src="marca-boas-vindas.jpg" alt="">
+        <span>Lucas Henrique</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Escolher serviço</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid wrap">
+        <div>
+          <p class="eyebrow">Área comercial · Soluções digitais</p>
+          <h1>Que tal atualizar seu negócio? <span>É hora de dar um UP digital.</span></h1>
+          <p class="lead">Vamos criar sua loja virtual e levar seus produtos para mais perto dos seus clientes, onde eles estiverem.</p>
+          <a class="button" href="https://wa.me/5591982487263?text=Ol%C3%A1%2C%20Lucas!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20uma%20loja%20virtual." target="_blank" rel="noopener noreferrer">Quero minha loja virtual <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="image-frame">
+          <img src="loja-online.jpg" alt="Exemplo de loja virtual exibida em computador e celular">
+        </div>
+      </div>
+    </section>
+
+    <section class="section services wrap" id="servicos">
+      <div class="section-heading">
+        <p class="eyebrow">Serviços de tecnologia e T.I.</p>
+        <h2>Soluções para seu negócio crescer no digital.</h2>
+        <p class="section-copy">Ferramentas para apresentar sua empresa, organizar sua presença on-line e se conectar com seus clientes.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service">
+          <span class="service-number">01</span>
+          <h3>Criação de sites</h3>
+          <p>Apresente sua empresa e seus serviços na internet.</p>
+        </article>
+        <article class="service">
+          <span class="service-number">02</span>
+          <h3>E-mail profissional</h3>
+          <p>Uma comunicação profissional para o seu negócio.</p>
+        </article>
+        <article class="service">
+          <span class="service-number">03</span>
+          <h3>Lojas on-line</h3>
+          <p>Exponha seus produtos em uma loja virtual.</p>
+        </article>
+        <article class="service">
+          <span class="service-number">04</span>
+          <h3>Cardápio digital</h3>
+          <p>Mostre seus produtos de forma prática e digital.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section menu-section">
+      <div class="feature-grid wrap">
+        <div class="image-frame menu-image">
+          <img src="cardapio-digital.jpg" alt="Exemplo de cardápio digital acessado pelo celular com QR Code" loading="lazy">
+        </div>
+        <div>
+          <p class="eyebrow">Cardápio digital</p>
+          <h2>Que tal deixar os papéis de lado e usar a tecnologia a seu favor?</h2>
+          <p class="section-copy">Com um cardápio digital, seus clientes podem conhecer seus produtos pelo celular, de forma prática e moderna.</p>
+          <a class="button" href="https://wa.me/5591982487263?text=Ol%C3%A1%2C%20Lucas!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20um%20card%C3%A1pio%20digital." target="_blank" rel="noopener noreferrer">Quero meu cardápio digital <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact wrap" id="contato">
+      <div class="contact-panel">
+        <p class="eyebrow">Vamos conversar</p>
+        <h2>Pronto para dar um UP no seu negócio?</h2>
+        <p>Conte sua ideia e solicite um orçamento pelo WhatsApp.</p>
+        <a class="button" href="https://wa.me/5591982487263?text=Ol%C3%A1%2C%20Lucas!%20Gostaria%20de%20conversar%20sobre%20servi%C3%A7os%20comerciais." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner wrap">
+      <span>Lucas Henrique · Automação e Tecnologia</span>
+      <a href="index.html">Escolher outro serviço</a>
+    </div>
+  </footer>
+</body>
+</html>

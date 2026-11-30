@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/jpeg" href="marca.jpg">
+  <meta name="theme-color" content="#071827">
+  <meta name="description" content="Lucas Henrique: técnico de automação e TI. Soluções industriais, monitoramento de energia, sistemas e aplicações web. Solicite um orçamento pelo WhatsApp.">
+  <title>Lucas Henrique | Automação, Tecnologia e Sistemas</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3f8fc;
+      --muted: #a7bac9;
+      --surface: #0c2031;
+      --surface-light: #102a3e;
+      --line: rgba(165, 203, 224, .16);
+      --cyan: #31d9e8;
+      --blue: #078bd0;
+      --green: #39d89a;
+      --page: #071827;
+      --content: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 10%, rgba(0, 151, 196, .14), transparent 34rem),
+        var(--page);
+      color: var(--ink);
+      font: 16px/1.6 "Segoe UI", Arial, sans-serif;
+    }
+
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .wrap {
+      width: min(var(--content), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 24, 39, .88);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 750;
+      letter-spacing: .02em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .92rem;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: linear-gradient(110deg, #00a7bd, #078bd0);
+      color: #041520;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 174, 202, .2);
+    }
+
+    .button.secondary {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, .035);
+      color: var(--ink);
+    }
+
+    .hero-background {
+      background: linear-gradient(rgba(7, 24, 39, .82), rgba(7, 24, 39, .82)), url("marca.jpg") center / cover no-repeat;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      overflow: hidden;
+      min-height: 630px;
+      grid-template-columns: minmax(0, 1.1fr) minmax(310px, .9fr);
+      align-items: center;
+      gap: 64px;
+      padding-block: 84px 100px;
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      right: -135px;
+      bottom: 60px;
+      width: 430px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(49, 217, 232, .1);
+      border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(49, 217, 232, .025), 0 0 0 86px rgba(49, 217, 232, .02);
+      content: "";
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cyan);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 700px;
+      margin-block: 20px 17px;
+      font-size: clamp(2.7rem, 5.3vw, 4.8rem);
+      line-height: 1.04;
+      letter-spacing: -.055em;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--cyan);
+    }
+
+    .hero-copy {
+      max-width: 590px;
+      margin-bottom: 29px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 25px;
+      color: #c2d2dd;
+      font-size: .9rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 14px rgba(57, 216, 154, .7);
+    }
+
+    .portrait-card {
+      position: relative;
+      width: min(100%, 400px);
+      justify-self: center;
+      padding: 13px;
+      border: 1px solid rgba(49, 217, 232, .28);
+      border-radius: 25px;
+      background: linear-gradient(150deg, rgba(20, 66, 88, .8), rgba(11, 32, 49, .92));
+      box-shadow: 0 25px 80px rgba(0, 0, 0, .28);
+    }
+
+    .portrait {
+      width: 100%;
+      height: 420px;
+      border-radius: 17px;
+      object-fit: cover;
+      object-position: center 10%;
+    }
+
+    .portrait-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 7px 5px;
+    }
+
+    .portrait-caption strong { display: block; font-size: 1rem; }
+    .portrait-caption span { color: var(--muted); font-size: .82rem; }
+
+    .tag {
+      padding: 7px 10px;
+      border: 1px solid rgba(49, 217, 232, .25);
+      border-radius: 99px;
+      color: var(--cyan) !important;
+      font-size: .72rem !important;
+      white-space: nowrap;
+    }
+
+    section { scroll-margin-top: 90px; }
+
+    .section {
+      padding-block: 88px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+      max-width: 600px;
+      margin: 11px 0 0;
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -.04em;
+    }
+
+    .section-heading p {
+      max-width: 385px;
+      margin-bottom: 3px;
+      color: var(--muted);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .service {
+      min-height: 218px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(16, 42, 62, .94), rgba(10, 29, 45, .8));
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .service:hover {
+      transform: translateY(-3px);
+      border-color: rgba(49, 217, 232, .4);
+    }
+
+    .service-icon {
+      display: grid;
+      width: 43px;
+      aspect-ratio: 1;
+      margin-bottom: 19px;
+      place-items: center;
+      border: 1px solid rgba(49, 217, 232, .2);
+      border-radius: 13px;
+      color: var(--cyan);
+      font-size: 1.1rem;
+    }
+
+    .service h3 { margin-bottom: 7px; font-size: 1.05rem; }
+    .service p { margin-bottom: 0; color: var(--muted); font-size: .92rem; }
+
+    .portfolio {
+      background: linear-gradient(180deg, rgba(12, 32, 49, .54), rgba(7, 24, 39, 0));
+    }
+
+    .project-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface);
+    }
+
+    .project-images { display: grid; gap: 2px; }
+
+    .project-image {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      background: #102a3e;
+      cursor: zoom-in;
+    }
+
+    .project-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .project-image::after {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 5px 9px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 8px;
+      background: rgba(7, 24, 39, .9);
+      color: var(--ink);
+      content: "Ampliar captura ↗";
+      font-size: .72rem;
+    }
+
+    .project-image:hover::after { border-color: var(--cyan); }
+
+    .project-copy { padding: clamp(24px, 4vw, 46px); }
+
+    .project-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--cyan);
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .project h3 { margin-bottom: 14px; font-size: clamp(1.35rem, 2.4vw, 1.8rem); line-height: 1.2; }
+    .project p { margin-bottom: 0; color: var(--muted); font-size: 1rem; }
+
+    .preview-note {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .preview-note span { color: var(--cyan); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .about-intro h2 {
+      margin-block: 12px 0;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      line-height: 1.12;
+      letter-spacing: -.04em;
+    }
+
+    .about-copy {
+      padding: 27px 29px;
+      border-left: 2px solid var(--cyan);
+      border-radius: 0 14px 14px 0;
+      background: rgba(16, 42, 62, .58);
+    }
+
+    .about-copy p { margin-bottom: 15px; color: #c1d0db; }
+    .about-copy p:last-child { margin-bottom: 0; }
+
+    .specialties {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 21px;
+    }
+
+    .specialties span {
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      color: #c1d0db;
+      font-size: .79rem;
+    }
+
+    .experience {
+      margin-top: 55px;
+      padding-top: 31px;
+      border-top: 1px solid var(--line);
+    }
+
+    .experience-heading { margin-bottom: 20px; }
+
+    .experience-heading h3 {
+      margin: 10px 0 0;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -.03em;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+    }
+
+    .experience-card {
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(16, 42, 62, .82), rgba(10, 29, 45, .72));
+    }
+
+    .experience-card span {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--cyan);
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+    }
+
+    .experience-card h4 {
+      margin-bottom: 8px;
+      font-size: .98rem;
+      line-height: 1.35;
+    }
+
+    .experience-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.55;
+    }
+
+    .contact { padding-block: 30px 80px; }
+
+    .contact-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: clamp(28px, 5vw, 50px);
+      border: 1px solid rgba(49, 217, 232, .23);
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse at 90% 15%, rgba(0, 171, 201, .16), transparent 55%),
+        var(--surface);
+    }
+
+    .contact-panel h2 {
+      margin-block: 11px 10px;
+      font-size: clamp(1.8rem, 3.3vw, 2.6rem);
+      line-height: 1.12;
+      letter-spacing: -.04em;
+    }
+
+    .contact-panel p { margin-bottom: 0; color: var(--muted); }
+    .contact-panel .button { flex: 0 0 auto; }
+
+    footer {
+      padding-block: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .83rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      z-index: 6;
+      right: 22px;
+      bottom: 22px;
+      display: grid;
+      width: 56px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 50%;
+      background: #1ebc70;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, .3);
+      color: #062116;
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    @media (max-width: 860px) {
+      .hero { min-height: auto; gap: 35px; grid-template-columns: 1.1fr .9fr; }
+      .portrait { height: 360px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 30px; }
+      .experience-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--content), calc(100% - 30px)); }
+      .nav { min-height: 64px; }
+      .brand { font-size: .9rem; }
+      .nav-links { gap: 14px; }
+      .nav-links a:not(.button) { display: none; }
+      .nav-links .button { min-height: 41px; padding-inline: 12px; font-size: .8rem; }
+      .hero { grid-template-columns: 1fr; gap: 39px; padding-block: 67px 72px; }
+      .hero::after { display: none; }
+      h1 { font-size: clamp(2.7rem, 12vw, 4rem); }
+      .hero-copy { font-size: 1rem; }
+      .portrait-card { width: min(82%, 350px); }
+      .portrait { height: 340px; }
+      .section { padding-block: 66px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 12px; }
+      .section-heading p { margin-bottom: 0; }
+      .service-grid { grid-template-columns: 1fr; }
+      .project { grid-template-columns: 1fr; }
+      .service { min-height: auto; }
+      .about-grid { grid-template-columns: 1fr; gap: 22px; }
+      .about-copy { padding: 22px; }
+      .experience { margin-top: 38px; padding-top: 25px; }
+      .experience-grid { grid-template-columns: 1fr; }
+      .contact { padding-bottom: 60px; }
+      .contact-panel { align-items: start; flex-direction: column; }
+      .footer-inner { flex-direction: column; gap: 4px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Lucas Henrique, início">
+        <img class="brand-mark" src="marca.jpg" alt="">
+        <span>Lucas Henrique</span>
+      </a>
+      <div class="nav-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a class="button" href="https://wa.me/5591982487263?text=Ol%C3%A1%2C%20Lucas!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Solicitar orçamento</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero-background">
+    <section class="hero wrap" id="inicio">
+      <div>
+        <span class="eyebrow">Tecnologia que move processos</span>
+        <h1>Automação e tecnologia<span>para o seu negócio.</span></h1>
+        <p class="hero-copy">Soluções em automação industrial, instrumentação, sistemas e aplicações web — com foco em confiabilidade, informação clara e resultados para a operação.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://wa.me/5591982487263?text=Ol%C3%A1%2C%20Lucas!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Solicitar orçamento <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#projetos">Conhecer projetos</a>
+        </div>
+        <div class="hero-note"><span class="status-dot" aria-hidden="true"></span> Atendimento direto pelo WhatsApp</div>
+      </div>
+
+      <div class="portrait-card">
+        <img class="portrait" src="assets/lucas.jpg" alt="Lucas Henrique, técnico de automação e TI">
+        <div class="portrait-caption">
+          <div><strong>Lucas Henrique</strong><span>Técnico de Automação</span></div>
+          <span class="tag">Industrial · Web · TI</span>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <section class="section wrap" id="servicos">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">O que eu faço</span>
+          <h2>Soluções para conectar operação e informação.</h2>
+        </div>
+        <p>Experiência em automação de processos industriais e criação de ferramentas digitais para facilitar o dia a dia.</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service">
+          <span class="service-icon" aria-hidden="true">⌘</span>
+          <h3>Automação industrial</h3>
+          <p>Controle de processos, instrumentação e desenvolvimento de sistemas industriais com Siemens TIA Portal.</p>
+        </article>
+        <article class="service">
+          <span class="service-icon" aria-hidden="true">ϟ</span>
+          <h3>Monitoramento de energia</h3>
+          <p>Painéis de acompanhamento de grandezas elétricas, consumo e tendências para apoiar a operação.</p>
+        </article>
+        <article class="service">
+          <span class="service-icon" aria-hidden="true">▥</span>
+          <h3>Produção e processos</h3>
+          <p>Totalizadores, indicadores e telas para visualização de produtividade e variáveis de processo.</p>
+        </article>
+        <article class="service">
+          <span class="service-icon" aria-hidden="true">◉</span>
+          <h3>Secadores e caldeiras</h3>
+          <p>Automação e supervisão de equipamentos térmicos e etapas de produção industrial.</p>
+        </article>
+        <article class="service">
+          <span class="service-icon" aria-hidden="true">⌘</span>
+          <h3>Sistemas e aplicações web</h3>
+          <p>Aplicações web sob medida para organizar dados, rotinas e necessidades do seu negócio.</p>
+        </article>
+        <article class="service">
+          <span class="service-icon" aria-hidden="true">↗</span>
+          <h3>Presença digital</h3>
+          <p>Criação de sites, e-mail profissional e lojas on-line para apresentar sua empresa na internet.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section portfolio" id="projetos">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Experiência prática</span>
+            <h2>Problemas e soluções em automação.</h2>
+          </div>
+          <p>Conheça soluções para acompanhar a produção, controlar custos e apoiar a manutenção industrial.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project">
+            <div class="project-copy">
+              <span class="project-label">Controle de produção</span>
+              <h3>Precisa saber quanto está produzindo em tempo real?</h3>
+              <p>Com totalizadores e indicadores de produção, acompanhe quantidades, turnos e produtividade em uma só tela.</p>
+            </div>
+            <a class="project-image" href="assets/trabalhos/totalizador-producao.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagem do totalizador de produção em tamanho original">
+              <img src="assets/trabalhos/totalizador-producao.png" alt="Tela com totalizadores e indicadores de produção" loading="lazy">
+            </a>
+          </article>
+          <article class="project">
+            <div class="project-copy">
+              <span class="project-label">Monitoramento de energia</span>
+              <h3>Que tal organizar seus custos de energia diários, semanais e mensais?</h3>
+              <p>Produzir pouco e gastar muito pode comprometer os resultados. Acompanhe o consumo e os gastos para apoiar suas decisões.</p>
+            </div>
+            <a class="project-image" href="assets/trabalhos/energia-comercial.jpg" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagem de monitoramento de energia em tamanho original">
+              <img src="assets/trabalhos/energia-comercial.jpg" alt="Painel com consumo e gráficos de energia" loading="lazy">
+            </a>
+          </article>
+          <article class="project">
+            <div class="project-copy">
+              <span class="project-label">Vibração e manutenção</span>
+              <h3>Seu motor apresentou uma falha que você só percebeu depois?</h3>
+              <p>Reúna medições e gráficos de vibração em uma tela para acompanhar os equipamentos e apoiar o planejamento da manutenção.</p>
+            </div>
+            <div class="project-images">
+              <a class="project-image" href="assets/trabalhos/tela-vibracao.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir tela de análise de vibração em tamanho original">
+                <img src="assets/trabalhos/tela-vibracao.png" alt="Tela de análise de vibração e temperatura de motores" loading="lazy">
+              </a>
+              <a class="project-image" href="assets/trabalhos/vibracao-exaustor.jpg" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagem de vibração do exaustor em tamanho original">
+                <img src="assets/trabalhos/vibracao-exaustor.jpg" alt="Gráfico e medições de vibração de exaustor" loading="lazy">
+              </a>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-copy">
+              <span class="project-label">Diagnóstico industrial</span>
+              <h3>Precisa identificar falhas entre o PLC e os dispositivos de campo?</h3>
+              <p>A análise de diagnósticos e eventos de comunicação ajuda a localizar falhas e orientar a manutenção.</p>
+            </div>
+            <a class="project-image" href="assets/trabalhos/diagnostico-plc.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagem de diagnóstico de falhas do PLC em tamanho original">
+              <img src="assets/trabalhos/diagnostico-plc.png" alt="Tela de diagnóstico de eventos e falhas de dispositivos de campo" loading="lazy">
+            </a>
+          </article>
+          <article class="project">
+            <div class="project-copy">
+              <span class="project-label">Supervisão e sinalização</span>
+              <h3>Mais visibilidade para seus processos.</h3>
+              <p>Geração de gráficos de processo, contadores e instalação de semáforos para acompanhamento e sinalização da operação.</p>
+            </div>
+            <a class="project-image" href="assets/trabalhos/graficos-processo.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagem de gráficos de processo em tamanho original">
+              <img src="assets/trabalhos/graficos-processo.png" alt="Gráficos de variáveis de processo industrial" loading="lazy">
+            </a>
+          </article>
+        </div>
+        <p class="preview-note"><span aria-hidden="true">↗</span> Clique em uma imagem para ampliá-la.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="sobre">
+      <div class="about-grid">
+        <div class="about-intro">
+          <span class="eyebrow">Sobre mim</span>
+          <h2>Experiência técnica, soluções feitas para pessoas.</h2>
+        </div>
+        <div class="about-copy">
+          <p>Sou Lucas Henrique, técnico em automação, formado como técnico em eletrotécnica e com experiência em automação industrial e processos de produção.</p>
+          <p>Atuo com instrumentação, controle de processos e desenvolvimento de sistemas industriais e comerciais. Tenho experiência com Siemens TIA Portal e com processos da indústria de concreto.</p>
+          <div class="specialties" aria-label="Especialidades">
+            <span>Instrumentação</span>
+            <span>Controle de processos</span>
+            <span>Siemens TIA Portal</span>
+            <span>Aplicações web</span>
+          </div>
+        </div>
+      </div>
+      <div class="experience">
+        <div class="experience-heading">
+          <span class="eyebrow">Experiência profissional</span>
+          <h3>Confiabilidade em cada etapa da operação.</h3>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-card">
+            <span>01</span>
+            <h4>Liderança em automação</h4>
+            <p>Atuação como líder de automação, com foco na confiabilidade dos sistemas e no suporte à operação industrial.</p>
+          </article>
+          <article class="experience-card">
+            <span>02</span>
+            <h4>Processos e energia</h4>
+            <p>Experiência em controle de processos industriais e monitoramento de energia.</p>
+          </article>
+          <article class="experience-card">
+            <span>03</span>
+            <h4>Instrumentação industrial</h4>
+            <p>Da instalação à aplicação dos instrumentos, incluindo a comunicação entre PLCs e sensores.</p>
+          </article>
+          <article class="experience-card">
+            <span>04</span>
+            <h4>Sistemas SCADA e PLC Siemens</h4>
+            <p>Atuação em ambiente industrial com sistemas SCADA e controladores PLC Siemens.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contato">
+      <div class="contact-panel">
+        <div>
+          <span class="eyebrow">Vamos conversar</span>
+          <h2>Tem um projeto em mente?</h2>
+          <p>Conte o que você precisa e solicite um orçamento pelo WhatsApp: (91) 98248-7263.</p>
+        </div>
+        <a class="button" href="https://wa.me/5591982487263?text=Ol%C3%A1%2C%20Lucas!%20Gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner wrap">
+      <span>© <span id="year">2026</span> Lucas Henrique · Automação e Tecnologia</span>
+      <span>Belém, Pará · Atendimento on-line</span>
+      <a href="index.html">Escolher outro serviço</a>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5591982487263?text=Ol%C3%A1%2C%20Lucas!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Solicitar orçamento pelo WhatsApp">↗</a>
+</body>
+</html>
