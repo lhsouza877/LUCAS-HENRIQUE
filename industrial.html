@@ -268,6 +268,77 @@
       color: var(--muted);
     }
 
+    .demo { padding-block: 36px 64px; background: #ffffff; }
+    .demo-panel {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #f7fafc;
+    }
+    .demo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 22px 26px 0;
+    }
+    .demo-header h2 { margin: 4px 0 0; font-size: clamp(1.3rem, 2.5vw, 1.8rem); line-height: 1.2; }
+    .demo-control {
+      min-height: 42px;
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .demo-control:disabled { cursor: not-allowed; opacity: .65; }
+    .demo-control:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .demo-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 310px);
+      align-items: center;
+      gap: 20px;
+      padding: 18px 26px 22px;
+    }
+    .demo-scene { display: block; width: 100%; height: auto; }
+    .demo-monitor {
+      padding: 18px;
+      border: 5px solid #536c7d;
+      border-radius: 14px;
+      background: #102a3e;
+      box-shadow: 0 10px 24px rgba(11, 29, 53, .16);
+      color: #ffffff;
+    }
+    .demo-monitor h3 { margin: 0 0 10px; font-size: .85rem; }
+    .demo-monitor p { margin: 0; }
+    .monitor-caption { color: #c4d9e5; font-size: .7rem; }
+    .monitor-total { display: block; margin: 2px 0 8px; font-size: 1.55rem; line-height: 1.15; }
+    .monitor-gauge { display: block; width: min(100%, 190px); margin: 0 auto; }
+    .monitor-rate { margin-top: -6px !important; text-align: center; }
+    .monitor-rate strong { display: block; font-size: 1.15rem; line-height: 1.2; }
+    .monitor-days { display: grid; gap: 4px; margin: 8px 0 0; }
+    .monitor-days div { display: grid; grid-template-columns: 39px minmax(0, 1fr); align-items: center; gap: 7px; }
+    .monitor-days dt, .monitor-days dd { margin: 0; font-size: .68rem; }
+    .monitor-days dd { display: grid; grid-template-columns: minmax(0, 1fr) 43px; align-items: center; gap: 7px; text-align: right; }
+    .monitor-bar { height: 5px; overflow: hidden; border-radius: 5px; background: #355467; }
+    .monitor-bar span { display: block; height: 100%; border-radius: inherit; background: #30c9e6; }
+    .monitor-week { margin-top: 12px !important; font-weight: 700; }
+    .demo-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      padding: 0 26px 20px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    .demo-footer p { margin: 0; }
+    .demo-status { color: var(--green); font-weight: 700; }
+
     .service-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -592,6 +663,8 @@
       .service-grid { grid-template-columns: repeat(2, 1fr); }
       .about-grid { gap: 30px; }
       .experience-grid { grid-template-columns: repeat(2, 1fr); }
+      .demo-content { grid-template-columns: 1fr; }
+      .demo-monitor { width: min(100%, 420px); justify-self: center; }
     }
 
     @media (max-width: 620px) {
@@ -606,6 +679,10 @@
       .hero-copy { font-size: 1rem; }
       .portrait-card { width: min(82%, 350px); }
       .portrait { height: 340px; }
+      .demo { padding-block: 20px 46px; }
+      .demo-header { padding: 20px 18px 0; }
+      .demo-content { padding: 16px 18px 20px; }
+      .demo-footer { padding: 0 18px 18px; }
       .section { padding-block: 66px; }
       .section-heading { align-items: start; flex-direction: column; gap: 12px; }
       .section-heading p { margin-bottom: 0; }
@@ -675,6 +752,116 @@
       </div>
     </section>
     </div>
+
+    <section class="demo" aria-labelledby="demo-heading">
+      <div class="wrap">
+        <div class="demo-panel">
+          <div class="demo-header">
+            <div>
+              <span class="eyebrow">Automação em movimento</span>
+              <h2 id="demo-heading">Esteira e braço robótico</h2>
+            </div>
+            <button class="demo-control" id="demo-control" type="button" disabled>Iniciar demonstração</button>
+          </div>
+          <div class="demo-content">
+          <svg class="demo-scene" viewBox="0 -30 840 420" role="img" aria-label="Simulação ilustrativa de uma esteira transportando caixas para um braço robótico, que as transfere para uma plataforma.">
+            <defs>
+              <linearGradient id="demo-floor" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#f7fafc"></stop>
+                <stop offset="1" stop-color="#eaf2f7"></stop>
+              </linearGradient>
+              <linearGradient id="demo-metal" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#ffffff"></stop>
+                <stop offset="1" stop-color="#c5d5df"></stop>
+              </linearGradient>
+              <linearGradient id="demo-box-fill" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#e8bd89"></stop>
+                <stop offset="1" stop-color="#c89661"></stop>
+              </linearGradient>
+              <clipPath id="demo-queue-clip"><rect x="35" y="245" width="310" height="55"></rect></clipPath>
+              <g id="demo-package">
+                <rect width="56" height="48" rx="3" fill="url(#demo-box-fill)" stroke="#ac7c4c" stroke-width="2"></rect>
+                <path d="M28 0v48M0 10h56" fill="none" stroke="#bb8d5c" stroke-width="1.5"></path>
+                <path d="M23 0h10v10H23z" fill="#f3d9b7" opacity=".8"></path>
+              </g>
+            </defs>
+            <rect y="-30" width="840" height="420" fill="url(#demo-floor)"></rect>
+            <path d="M0 350H840" stroke="#d4e2eb" stroke-width="2"></path>
+            <ellipse cx="422" cy="354" rx="340" ry="15" fill="#dbe7ee"></ellipse>
+
+            <path d="M80 325v25m220-25v25" stroke="#9cb1bf" stroke-width="10" stroke-linecap="round"></path>
+            <path d="M65 352h30m190 0h30" stroke="#718a9a" stroke-width="5" stroke-linecap="round"></path>
+            <rect x="35" y="300" width="310" height="30" rx="12" fill="#596f7d"></rect>
+            <rect x="39" y="305" width="302" height="13" rx="6" fill="#253b4b"></rect>
+            <path id="demo-belt" d="M48 311h285" fill="none" stroke="#b8cbd5" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 14"></path>
+            <path d="M45 325h290" stroke="#a8bdc9" stroke-width="3"></path>
+
+            <path d="M405 307v34m90-34v34" stroke="#9cb1bf" stroke-width="10" stroke-linecap="round"></path>
+            <path d="M390 343h30m60 0h30" stroke="#718a9a" stroke-width="5" stroke-linecap="round"></path>
+            <rect x="385" y="300" width="130" height="13" rx="4" fill="#596f7d"></rect>
+            <path d="M390 304h120" stroke="#d8e6ed" stroke-width="3" stroke-dasharray="5 6"></path>
+
+            <rect x="557" y="307" width="88" height="23" rx="5" fill="#496372"></rect>
+            <rect x="569" y="224" width="64" height="83" rx="8" fill="url(#demo-metal)" stroke="#819bab" stroke-width="3"></rect>
+            <path d="M580 242h42m-42 12h42m-42 12h42" stroke="#9bb2bf" stroke-width="3"></path>
+            <rect x="579" y="166" width="44" height="65" rx="12" fill="#e6eff4" stroke="#819bab" stroke-width="3"></rect>
+
+            <g clip-path="url(#demo-queue-clip)">
+              <use id="demo-queue-1" href="#demo-package" transform="translate(132 252)"></use>
+              <use id="demo-queue-2" href="#demo-package" transform="translate(62 252)"></use>
+              <use id="demo-queue-3" href="#demo-package" transform="translate(-8 252)"></use>
+            </g>
+            <use id="demo-box" href="#demo-package" transform="translate(202 252)"></use>
+
+            <polyline id="demo-arm-outline" points="600,165 470,80 300,185" fill="none" stroke="#718b9a" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            <polyline id="demo-arm" points="600,165 470,80 300,185" fill="none" stroke="#edf4f7" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            <circle cx="600" cy="165" r="20" fill="#d8e5eb" stroke="#758f9e" stroke-width="4"></circle>
+            <circle cx="600" cy="165" r="7" fill="#607b8b"></circle>
+            <circle id="demo-joint-outer" cx="470" cy="80" r="16" fill="#d8e5eb" stroke="#758f9e" stroke-width="4"></circle>
+            <circle id="demo-joint-inner" cx="470" cy="80" r="6" fill="#607b8b"></circle>
+            <g id="demo-gripper" transform="translate(300 185)">
+              <circle cy="-11" r="10" fill="#d8e5eb" stroke="#758f9e" stroke-width="3"></circle>
+              <path d="M0-2v8m-14 0h28" fill="none" stroke="#566f7f" stroke-width="6" stroke-linecap="round"></path>
+              <path d="M-12 6v5m24-5v5" fill="none" stroke="#16835d" stroke-width="5" stroke-linecap="round"></path>
+            </g>
+            <circle cx="673" cy="278" r="5" fill="#16835d"></circle>
+            <rect x="664" y="291" width="70" height="29" rx="5" fill="#e0eaf0" stroke="#9bb2bf" stroke-width="2"></rect>
+            <rect x="676" y="299" width="27" height="12" rx="2" fill="#078bd0"></rect>
+            <circle cx="715" cy="305" r="4" fill="#16835d"></circle>
+          </svg>
+          <aside class="demo-monitor" aria-label="Painel de produção simulada">
+            <h3>Painel de produção <span class="monitor-caption">· Dados simulados</span></h3>
+            <p class="monitor-caption">Total produzido</p>
+            <strong class="monitor-total" id="demo-total">5.250</strong>
+            <svg class="monitor-gauge" viewBox="0 0 240 130" role="img" aria-label="Produção por hora simulada: 5.000, em uma escala de zero a 10.000.">
+              <path d="M45 105 A75 75 0 0 1 82.5 40" fill="none" stroke="#ed5a58" stroke-width="14"></path>
+              <path d="M82.5 40 A75 75 0 0 1 157.5 40" fill="none" stroke="#f3c64e" stroke-width="14"></path>
+              <path d="M157.5 40 A75 75 0 0 1 195 105" fill="none" stroke="#28b878" stroke-width="14"></path>
+              <line x1="120" y1="105" x2="120" y2="49" stroke="#ffffff" stroke-width="4" stroke-linecap="round"></line>
+              <circle cx="120" cy="105" r="7" fill="#ffffff"></circle>
+              <text x="30" y="125" fill="#c4d9e5" font-size="12">0</text>
+              <text x="174" y="125" fill="#c4d9e5" font-size="12">10.000</text>
+            </svg>
+            <p class="monitor-rate"><strong>5.000</strong><span class="monitor-caption">Produção / hora</span></p>
+            <p class="monitor-caption monitor-week">Produção diária · valores simulados</p>
+            <dl class="monitor-days">
+              <div><dt>Seg.</dt><dd><span class="monitor-bar" aria-hidden="true"><span style="width: 70%"></span></span><span>4.200</span></dd></div>
+              <div><dt>Ter.</dt><dd><span class="monitor-bar" aria-hidden="true"><span style="width: 77.5%"></span></span><span>4.650</span></dd></div>
+              <div><dt>Qua.</dt><dd><span class="monitor-bar" aria-hidden="true"><span style="width: 83%"></span></span><span>4.980</span></dd></div>
+              <div><dt>Qui.</dt><dd><span class="monitor-bar" aria-hidden="true"><span style="width: 85.3%"></span></span><span>5.120</span></dd></div>
+              <div><dt>Sex.</dt><dd><span class="monitor-bar" aria-hidden="true"><span style="width: 87.5%"></span></span><span>5.250</span></dd></div>
+              <div><dt>Sáb.</dt><dd><span class="monitor-bar" aria-hidden="true"><span style="width: 60%"></span></span><span>3.600</span></dd></div>
+            </dl>
+          </aside>
+          </div>
+          <div class="demo-footer">
+            <p>Simulação ilustrativa: transporte, coleta e posicionamento de caixas.</p>
+            <p class="demo-status" id="demo-status">Demonstração pausada</p>
+          </div>
+          <noscript><p class="demo-footer">Ative o JavaScript para visualizar a simulação em movimento.</p></noscript>
+        </div>
+      </div>
+    </section>
 
     <section class="section wrap" id="servicos">
       <div class="section-heading">
@@ -918,6 +1105,137 @@
 
   <a class="whatsapp-float" href="https://wa.me/5591982487263?text=Ol%C3%A1%2C%20Lucas!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Solicitar orçamento pelo WhatsApp">↗</a>
   <script>
+    (function () {
+      const control = document.getElementById("demo-control");
+      const status = document.getElementById("demo-status");
+      const box = document.getElementById("demo-box");
+      const queue = [
+        document.getElementById("demo-queue-1"),
+        document.getElementById("demo-queue-2"),
+        document.getElementById("demo-queue-3")
+      ];
+      const total = document.getElementById("demo-total");
+      const belt = document.getElementById("demo-belt");
+      const arm = document.getElementById("demo-arm");
+      const armOutline = document.getElementById("demo-arm-outline");
+      const jointOuter = document.getElementById("demo-joint-outer");
+      const jointInner = document.getElementById("demo-joint-inner");
+      const gripper = document.getElementById("demo-gripper");
+      const cycleDuration = 11;
+      let elapsed = 0;
+      let playing = false;
+      let lastTimestamp = null;
+      let animationFrame = null;
+
+      function interpolate(start, end, progress) {
+        const eased = progress * progress * (3 - 2 * progress);
+        return start + (end - start) * eased;
+      }
+
+      function render() {
+        const time = elapsed % cycleDuration;
+        let armX = 300;
+        let armY = 180;
+        let boxX = 300;
+        let boxY = 252;
+        let stage = "Transportando caixa";
+
+        if (time < 3) {
+          boxX = interpolate(230, 300, time / 3);
+        } else if (time < 4) {
+          stage = "Coletando caixa";
+          armY = interpolate(180, 241, time - 3);
+        } else if (time < 5) {
+          stage = "Elevando caixa";
+          armY = interpolate(241, 151, time - 4);
+          boxY = armY + 11;
+        } else if (time < 7) {
+          stage = "Transferindo caixa";
+          armX = interpolate(300, 450, (time - 5) / 2);
+          armY = 151;
+          boxX = armX;
+          boxY = armY + 11;
+        } else if (time < 8) {
+          stage = "Posicionando caixa";
+          armX = 450;
+          armY = interpolate(151, 241, time - 7);
+          boxX = armX;
+          boxY = armY + 11;
+        } else {
+          stage = "Caixa posicionada";
+          boxX = 450;
+          if (time < 8.5) {
+            armX = 450;
+            armY = 241;
+          } else if (time < 9.5) {
+            armX = 450;
+            armY = interpolate(241, 180, time - 8.5);
+          } else {
+            armX = interpolate(450, 300, (time - 9.5) / 1.5);
+          }
+        }
+
+        const shoulderX = 600;
+        const shoulderY = 165;
+        const endY = armY - 11;
+        const dx = armX - shoulderX;
+        const dy = endY - shoulderY;
+        const distance = Math.hypot(dx, dy);
+        const upperLength = 180;
+        const lowerLength = 160;
+        const along = (upperLength ** 2 - lowerLength ** 2 + distance ** 2) / (2 * distance);
+        const height = Math.sqrt(Math.max(0, upperLength ** 2 - along ** 2));
+        const jointX = shoulderX + dx * along / distance - dy * height / distance;
+        const jointY = shoulderY + dy * along / distance + dx * height / distance;
+        const points = `${shoulderX},${shoulderY} ${jointX},${jointY} ${armX},${endY}`;
+
+        arm.setAttribute("points", points);
+        armOutline.setAttribute("points", points);
+        jointOuter.setAttribute("cx", jointX);
+        jointOuter.setAttribute("cy", jointY);
+        jointInner.setAttribute("cx", jointX);
+        jointInner.setAttribute("cy", jointY);
+        gripper.setAttribute("transform", `translate(${armX} ${armY})`);
+        box.setAttribute("transform", `translate(${boxX - 28} ${boxY})`);
+        const queueFront = time < 3 ? boxX : 300;
+        queue.forEach(function (item, index) {
+          item.setAttribute("transform", `translate(${queueFront - (index + 1) * 70 - 28} 252)`);
+        });
+        const beltDistance = Math.floor(elapsed / cycleDuration) * 70 + queueFront - 230;
+        belt.setAttribute("stroke-dashoffset", -beltDistance);
+        const produced = (5250 + Math.floor((elapsed + 3) / cycleDuration)).toLocaleString("pt-BR");
+        if (total.textContent !== produced) total.textContent = produced;
+        status.textContent = playing ? stage : "Demonstração pausada";
+      }
+
+      function animate(timestamp) {
+        if (!playing || document.hidden) return;
+        if (lastTimestamp !== null) elapsed += Math.min((timestamp - lastTimestamp) / 1000, .05);
+        lastTimestamp = timestamp;
+        render();
+        animationFrame = requestAnimationFrame(animate);
+      }
+
+      function setPlaying(nextPlaying) {
+        playing = nextPlaying;
+        lastTimestamp = null;
+        if (animationFrame !== null) cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+        control.textContent = playing ? "Pausar demonstração" : "Iniciar demonstração";
+        render();
+        if (playing && !document.hidden) animationFrame = requestAnimationFrame(animate);
+      }
+
+      control.addEventListener("click", function () {
+        setPlaying(!playing);
+      });
+      document.addEventListener("visibilitychange", function () {
+        setPlaying(playing);
+      });
+      control.disabled = false;
+      setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }());
+
     document.getElementById("quote-form").addEventListener("submit", function (event) {
       event.preventDefault();
       const formData = new FormData(event.currentTarget);
