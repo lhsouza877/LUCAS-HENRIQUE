@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/jpeg" href="marca.jpg">
   <meta name="theme-color" content="#f3f6f9">
-  <meta name="description" content="Lucas Henrique: técnico de automação e TI. Soluções industriais, monitoramento de energia, sistemas e aplicações web. Solicite um orçamento pelo WhatsApp.">
+  <meta name="description" content="Lucas Henrique: técnico de automação e TI. Soluções industriais, monitoramento de energia, sistemas e aplicações web. Solicite um orçamento por e-mail ou WhatsApp.">
   <title>Lucas Henrique | Automação, Tecnologia e Sistemas</title>
   <style>
     :root {
@@ -120,32 +120,17 @@
       color: var(--ink);
     }
 
-    .hero-background {
-      background: linear-gradient(rgba(246, 249, 252, .94), rgba(246, 249, 252, .94)), url("marca.jpg") center / cover no-repeat;
-    }
+    .hero-background { background: #ffffff; }
 
     .hero {
       position: relative;
       display: grid;
       overflow: hidden;
-      min-height: 630px;
-      grid-template-columns: minmax(0, 1.1fr) minmax(310px, .9fr);
+      min-height: 590px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(310px, .85fr);
       align-items: center;
       gap: 64px;
-      padding-block: 84px 100px;
-    }
-
-    .hero::after {
-      position: absolute;
-      z-index: -1;
-      right: -135px;
-      bottom: 60px;
-      width: 430px;
-      aspect-ratio: 1;
-      border: 1px solid rgba(49, 217, 232, .1);
-      border-radius: 50%;
-      box-shadow: 0 0 0 42px rgba(49, 217, 232, .025), 0 0 0 86px rgba(49, 217, 232, .02);
-      content: "";
+      padding-block: 68px;
     }
 
     .eyebrow {
@@ -171,15 +156,12 @@
     h1 {
       max-width: 700px;
       margin-block: 20px 17px;
-      font-size: clamp(2.7rem, 5.3vw, 4.8rem);
+      font-size: clamp(2.6rem, 4.2vw, 3.35rem);
       line-height: 1.04;
       letter-spacing: -.055em;
     }
 
-    h1 span {
-      display: block;
-      color: var(--cyan);
-    }
+    h1 span { color: var(--cyan); }
 
     .hero-copy {
       max-width: 590px;
@@ -194,21 +176,27 @@
       gap: 12px;
     }
 
-    .hero-note {
+    .hero-primary { background: var(--green); }
+    .hero-primary:hover { box-shadow: 0 10px 28px rgba(22, 131, 93, .22); }
+
+    .hero-benefits {
       display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-top: 25px;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin: 27px 0 0;
+      padding: 0;
       color: var(--muted);
       font-size: .9rem;
+      list-style: none;
     }
 
-    .status-dot {
-      width: 8px;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 14px rgba(22, 131, 93, .3);
+    .hero-benefits li { display: flex; align-items: center; gap: 7px; }
+    .hero-benefits span { color: var(--green); font-weight: 800; }
+
+    .hero-actions .button.secondary {
+      border-color: var(--line);
+      background: #ffffff;
+      color: var(--ink);
     }
 
     .portrait-card {
@@ -234,6 +222,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
       padding: 15px 7px 5px;
     }
@@ -313,6 +302,33 @@
 
     .service h3 { margin-bottom: 7px; font-size: 1.05rem; }
     .service p { margin-bottom: 0; color: var(--muted); font-size: .92rem; }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .process-step {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface);
+    }
+
+    .process-step span {
+      color: var(--cyan);
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .process-step h3 { margin: 14px 0 8px; font-size: 1.1rem; }
+    .process-step p { margin-bottom: 0; color: var(--muted); font-size: .95rem; }
 
     .portfolio {
       background: linear-gradient(180deg, #eaf2f8, #f3f6f9);
@@ -478,27 +494,65 @@
     .contact { padding-block: 30px 80px; }
 
     .contact-panel {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
       padding: clamp(28px, 5vw, 50px);
-      border: 1px solid rgba(0, 105, 166, .2);
+      border: 1px solid var(--line);
       border-radius: 22px;
-      background:
-        radial-gradient(ellipse at 90% 15%, rgba(0, 171, 201, .16), transparent 55%),
-        var(--surface);
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(190px, .34fr);
+      align-items: center;
+      gap: 34px;
     }
 
     .contact-panel h2 {
+      max-width: 700px;
       margin-block: 11px 10px;
       font-size: clamp(1.8rem, 3.3vw, 2.6rem);
       line-height: 1.12;
       letter-spacing: -.04em;
     }
 
-    .contact-panel p { margin-bottom: 0; color: var(--muted); }
-    .contact-panel .button { flex: 0 0 auto; }
+    .contact-panel p { color: var(--muted); }
+    .contact-intro { max-width: 700px; margin-bottom: 22px; }
+    .quote-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .quote-fields label { display: grid; gap: 6px; color: var(--ink); font-size: .9rem; font-weight: 650; }
+    .quote-fields .full-width { grid-column: 1 / -1; }
+    .quote-fields input, .quote-fields select, .quote-fields textarea {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+    }
+    .quote-fields textarea { min-height: 100px; resize: vertical; }
+    .quote-fields select option { color: var(--ink); }
+    .quote-fields input::placeholder, .quote-fields textarea::placeholder { color: var(--muted); opacity: 1; }
+    .quote-fields input:focus-visible, .quote-fields select:focus-visible, .quote-fields textarea:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 2px;
+    }
+    .quote-submit {
+      width: 100%;
+      margin-top: 12px;
+      border: 0;
+      background: #16835d;
+      color: #ffffff;
+      font: inherit;
+      cursor: pointer;
+    }
+    .quote-submit:hover { background: #0f704e; }
+    .email-note { margin: 10px 0 0; font-size: .82rem; }
+    .contact-direct { align-self: start; padding-top: 46px; }
+    .contact-direct .button { width: 100%; border-color: var(--line); background: var(--surface-light); color: var(--ink); text-align: center; }
+    .contact-direct p { margin: 12px 0 0; font-size: .9rem; }
+    .contact-direct a:not(.button) { color: var(--cyan); }
 
     footer {
       padding-block: 22px;
@@ -548,7 +602,6 @@
       .nav-links a:not(.button) { display: none; }
       .nav-links .button { min-height: 41px; padding-inline: 12px; font-size: .8rem; }
       .hero { grid-template-columns: 1fr; gap: 39px; padding-block: 67px 72px; }
-      .hero::after { display: none; }
       h1 { font-size: clamp(2.7rem, 12vw, 4rem); }
       .hero-copy { font-size: 1rem; }
       .portrait-card { width: min(82%, 350px); }
@@ -556,7 +609,7 @@
       .section { padding-block: 66px; }
       .section-heading { align-items: start; flex-direction: column; gap: 12px; }
       .section-heading p { margin-bottom: 0; }
-      .service-grid { grid-template-columns: 1fr; }
+      .service-grid, .process-grid { grid-template-columns: 1fr; }
       .project { grid-template-columns: 1fr; }
       .service { min-height: auto; }
       .about-grid { grid-template-columns: 1fr; gap: 22px; }
@@ -564,7 +617,11 @@
       .experience { margin-top: 38px; padding-top: 25px; }
       .experience-grid { grid-template-columns: 1fr; }
       .contact { padding-bottom: 60px; }
-      .contact-panel { align-items: start; flex-direction: column; }
+      .contact-grid { grid-template-columns: 1fr; gap: 12px; }
+      .contact-direct { padding-top: 10px; }
+      .contact-direct .button { width: auto; }
+      .quote-fields { grid-template-columns: 1fr; }
+      .quote-fields .full-width { grid-column: auto; }
       .footer-inner { flex-direction: column; gap: 4px; }
     }
 
@@ -595,20 +652,24 @@
     <div class="hero-background">
     <section class="hero wrap" id="inicio">
       <div>
-        <span class="eyebrow">Tecnologia que move processos</span>
-        <h1>Automação e tecnologia<span>para o seu negócio.</span></h1>
-        <p class="hero-copy">Soluções em automação industrial, instrumentação, sistemas e aplicações web — com foco em confiabilidade, informação clara e resultados para a operação.</p>
+        <span class="eyebrow">Tecnologia aplicada à indústria</span>
+        <h1>Automação para uma operação <span>mais eficiente.</span></h1>
+        <p class="hero-copy">Soluções em automação industrial, instrumentação, supervisórios e monitoramento de processos para transformar dados da operação em informação útil para sua equipe.</p>
         <div class="hero-actions">
-          <a class="button" href="https://wa.me/5591982487263?text=Ol%C3%A1%2C%20Lucas!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Solicitar orçamento <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#projetos">Conhecer projetos</a>
+          <a class="button hero-primary" href="#contato">Solicitar avaliação do projeto <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#projetos">Ver soluções e projetos</a>
         </div>
-        <div class="hero-note"><span class="status-dot" aria-hidden="true"></span> Atendimento direto pelo WhatsApp</div>
+        <ul class="hero-benefits" aria-label="Diferenciais">
+          <li><span aria-hidden="true">✓</span>Atendimento direto</li>
+          <li><span aria-hidden="true">✓</span>Soluções sob medida</li>
+          <li><span aria-hidden="true">✓</span>Foco em confiabilidade</li>
+        </ul>
       </div>
 
       <div class="portrait-card">
         <img class="portrait" src="assets/lucas.jpg" alt="Lucas Henrique, técnico de automação e TI">
         <div class="portrait-caption">
-          <div><strong>Lucas Henrique</strong><span>Técnico de Automação</span></div>
+          <div><strong>Lucas Henrique</strong><span>Técnico de Automação e Eletrotécnica</span></div>
           <span class="tag">Industrial · Web · TI</span>
         </div>
       </div>
@@ -656,6 +717,33 @@
           <p>Criação de sites, e-mail profissional e lojas on-line para apresentar sua empresa na internet.</p>
         </article>
       </div>
+    </section>
+
+    <section class="section wrap" id="como-funciona" aria-labelledby="process-heading">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Como funciona</span>
+          <h2 id="process-heading">Do primeiro contato à solução técnica.</h2>
+        </div>
+        <p>Um processo simples para entender a necessidade e definir o melhor caminho.</p>
+      </div>
+      <ol class="process-grid">
+        <li class="process-step">
+          <span>Etapa 01</span>
+          <h3>Entendimento</h3>
+          <p>Você apresenta o equipamento, processo ou dificuldade que deseja resolver.</p>
+        </li>
+        <li class="process-step">
+          <span>Etapa 02</span>
+          <h3>Avaliação técnica</h3>
+          <p>São levantados o cenário, os sinais disponíveis, os objetivos e os requisitos do projeto.</p>
+        </li>
+        <li class="process-step">
+          <span>Etapa 03</span>
+          <h3>Proposta</h3>
+          <p>É definida uma proposta com escopo, etapas, premissas e condições de atendimento.</p>
+        </li>
+      </ol>
     </section>
 
     <section class="section portfolio" id="projetos">
@@ -773,12 +861,49 @@
 
     <section class="contact wrap" id="contato">
       <div class="contact-panel">
-        <div>
-          <span class="eyebrow">Vamos conversar</span>
-          <h2>Tem um projeto em mente?</h2>
-          <p>Conte o que você precisa e solicite um orçamento pelo WhatsApp: (91) 98248-7263.</p>
+        <div class="contact-grid">
+          <div>
+            <span class="eyebrow">Vamos conversar</span>
+            <h2>Qual desafio sua indústria precisa resolver?</h2>
+            <p class="contact-intro">Descreva sua necessidade. Vamos conversar sobre o cenário e avaliar uma possível solução técnica.</p>
+            <form class="quote-form" id="quote-form">
+              <div class="quote-fields">
+                <label>Seu nome
+                  <input name="name" autocomplete="name" placeholder="Seu nome" required>
+                </label>
+                <label>Empresa
+                  <input name="company" autocomplete="organization" placeholder="Empresa" required>
+                </label>
+                <label>Serviço
+                  <select name="service" required>
+                    <option value="" disabled selected>Selecione o serviço</option>
+                    <option>Automação industrial</option>
+                    <option>Monitoramento de energia</option>
+                    <option>Produção e processos</option>
+                    <option>Secadores e caldeiras</option>
+                    <option>Instrumentação industrial</option>
+                    <option>Sistemas SCADA e PLC Siemens</option>
+                    <option>Sistemas e aplicações web</option>
+                    <option>Outro</option>
+                  </select>
+                </label>
+                <label>E-mail (opcional)
+                  <input type="email" name="email" autocomplete="email" placeholder="seu@email.com">
+                </label>
+                <label class="full-width">Como posso ajudar?
+                  <textarea name="message" rows="4" placeholder="Conte brevemente o que sua empresa precisa..."></textarea>
+                </label>
+              </div>
+              <button class="button quote-submit" type="submit">Enviar solicitação por e-mail <span aria-hidden="true">↗</span></button>
+              <p class="email-note">Seu aplicativo de e-mail será aberto com a solicitação preenchida para você revisar e enviar.</p>
+            </form>
+          </div>
+          <aside class="contact-direct">
+            <a class="button" href="https://wa.me/5591982487263?text=Ol%C3%A1%2C%20Lucas!%20Gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">Falar diretamente <span aria-hidden="true">↗</span></a>
+            <p>WhatsApp: <a href="https://wa.me/5591982487263" target="_blank" rel="noopener noreferrer">(91) 98248-7263</a><br>Belém, Pará · Atendimento on-line</p>
+            <p><a href="mailto:lh.souza877@gmail.com">lh.souza877@gmail.com</a></p>
+          </aside>
         </div>
-        <a class="button" href="https://wa.me/5591982487263?text=Ol%C3%A1%2C%20Lucas!%20Gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
@@ -792,5 +917,20 @@
   </footer>
 
   <a class="whatsapp-float" href="https://wa.me/5591982487263?text=Ol%C3%A1%2C%20Lucas!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Solicitar orçamento pelo WhatsApp">↗</a>
+  <script>
+    document.getElementById("quote-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const body = [
+        "Nome: " + formData.get("name"),
+        "Empresa: " + formData.get("company"),
+        "Serviço: " + formData.get("service"),
+        "E-mail: " + (formData.get("email") || "Não informado"),
+        "Necessidade: " + (formData.get("message") || "Não informada")
+      ].join("\n");
+      const subject = "Solicitação de orçamento industrial";
+      window.location.href = "mailto:lh.souza877@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  </script>
 </body>
 </html>
