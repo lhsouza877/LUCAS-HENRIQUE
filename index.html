@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071827">
+  <meta name="theme-color" content="#f5f9fc">
   <meta name="description" content="Escolha entre serviços comerciais e industriais de Lucas Henrique.">
   <link rel="icon" type="image/jpeg" href="marca.jpg">
   <title>Escolha seu serviço | Lucas Henrique</title>
@@ -13,16 +13,20 @@
     body {
       margin: 0;
       min-height: 100vh;
-      color: #f3f8fc;
-      background: radial-gradient(ellipse at 50% 0, rgba(0, 151, 196, .2), transparent 42rem), #071827;
+      color: #0b1d35;
+      background:
+        linear-gradient(rgba(24, 73, 108, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24, 73, 108, .035) 1px, transparent 1px),
+        radial-gradient(ellipse at 50% 0, #e1f3fc, #f8fafc 75%);
+      background-size: 32px 32px, 32px 32px, auto;
       font: 16px/1.6 "Segoe UI", Arial, sans-serif;
     }
 
     main {
-      width: min(100% - 40px, 1000px);
+      width: min(100% - 40px, 810px);
       min-height: 100vh;
       margin: auto;
-      padding: 48px 0 64px;
+      padding: 20px 0 24px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -32,94 +36,156 @@
 
     .logo {
       display: block;
-      width: min(100%, 360px);
-      height: 140px;
+      width: min(100%, 370px);
+      aspect-ratio: 3 / 1;
       object-fit: cover;
-      border-radius: 20px;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, .2);
+      mix-blend-mode: multiply;
     }
 
     .eyebrow {
-      margin: 36px 0 10px;
-      color: #31d9e8;
-      font-size: .8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 18px 0 20px;
+      padding: 4px 14px;
+      border: 1px solid rgba(24, 73, 108, .08);
+      border-radius: 99px;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(19, 53, 78, .06);
+      color: #0069a6;
+      font-size: .72rem;
       font-weight: 750;
-      letter-spacing: .14em;
+      letter-spacing: .05em;
       text-transform: uppercase;
     }
 
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #19a875;
+      box-shadow: 0 0 0 3px rgba(25, 168, 117, .13);
+      content: "";
+    }
+
     h1 {
-      max-width: 850px;
+      max-width: 540px;
       margin: 0;
-      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      font-size: clamp(2.2rem, 4.5vw, 2.8rem);
       line-height: 1.08;
       letter-spacing: -.045em;
     }
 
+    h1 span { color: #087ed1; }
+
     .intro {
+      max-width: 530px;
       margin: 18px 0 32px;
-      color: #c2d2dd;
-      font-size: 1.1rem;
+      color: #40576a;
+      font-size: 1rem;
     }
 
     .choices {
       display: grid;
       width: 100%;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
       text-align: left;
     }
 
     .choice {
       display: flex;
-      min-height: 200px;
+      min-height: 260px;
       flex-direction: column;
       align-items: flex-start;
-      padding: 30px;
-      border: 1px solid rgba(165, 203, 224, .2);
-      border-radius: 22px;
-      background: linear-gradient(145deg, rgba(16, 42, 62, .94), rgba(10, 29, 45, .9));
+      padding: 32px;
+      border: 1px solid rgba(24, 73, 108, .18);
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: 0 12px 32px rgba(19, 53, 78, .07);
       color: inherit;
       text-decoration: none;
     }
 
     a.choice {
-      border-color: rgba(49, 217, 232, .45);
+      border-color: rgba(0, 105, 166, .25);
       transition: transform .2s ease, border-color .2s ease;
     }
 
     a.choice:hover {
       transform: translateY(-4px);
-      border-color: #31d9e8;
+      border-color: #0069a6;
     }
 
     a.choice:focus-visible {
-      outline: 3px solid #31d9e8;
+      outline: 3px solid #0069a6;
       outline-offset: 4px;
+    }
+
+    .choice-top {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .choice-icon {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 13px;
+      background: #edf7fc;
+      color: #087ed1;
+    }
+
+    .choice-icon svg { width: 23px; height: 23px; }
+    .choice-industrial .choice-icon { background: #eef2f6; color: #0b1d35; }
+
+    .choice-tag {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #eef2f6;
+      color: #40576a;
+      font-size: .65rem;
+      font-weight: 750;
+      letter-spacing: .03em;
+      text-transform: uppercase;
     }
 
     .choice h2 {
       margin: 0 0 8px;
-      font-size: 1.9rem;
+      font-size: 1.35rem;
       line-height: 1.15;
     }
 
     .choice p {
       margin: 0 0 22px;
-      color: #c2d2dd;
+      color: #40576a;
+      font-size: .95rem;
     }
 
     .choice-label {
       margin-top: auto;
-      color: #31d9e8;
+      color: #0069a6;
       font-weight: 750;
+      font-size: .9rem;
     }
+
+    .help { margin: 30px 0 0; color: #667e90; font-size: .85rem; }
+    .help a { color: #0069a6; font-weight: 700; text-decoration: none; }
+    .help a:hover { text-decoration: underline; }
+    .help a:focus-visible { outline: 3px solid #0069a6; outline-offset: 4px; }
 
     @media (max-width: 620px) {
       main { width: calc(100% - 30px); padding: 36px 0 48px; }
-      .logo { height: 120px; }
       .choices { grid-template-columns: 1fr; }
-      .choice { min-height: 170px; padding: 24px; }
+      .choice { min-height: 220px; padding: 24px; }
+      .intro { margin-bottom: 30px; }
+      .help { margin-top: 30px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -129,23 +195,42 @@
 </head>
 <body>
   <main>
-    <img class="logo" src="marca-boas-vindas.jpg" alt="Lucas Henrique Automação">
+    <img class="logo" src="logo_Henrique.jpeg" alt="Lucas Henrique Automação">
     <p class="eyebrow">Seja bem-vindo</p>
-    <h1>Qual serviço você deseja escolher?</h1>
-    <p class="intro">Escolha a área que melhor atende às suas necessidades.</p>
+    <h1>Qual serviço você <span>deseja escolher?</span></h1>
+    <p class="intro">Selecione a área abaixo para acessar soluções sob medida para o seu negócio ou operação.</p>
 
     <div class="choices" aria-label="Áreas de serviço">
       <a class="choice" href="comercial.html">
+        <div class="choice-top" aria-hidden="true">
+          <span class="choice-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3c3 2.5 4 5.5 4 9s-1 6.5-4 9c-3-2.5-4-5.5-4-9s1-6.5 4-9z"></path>
+            </svg>
+          </span>
+          <span class="choice-tag">Digital &amp; Web</span>
+        </div>
         <h2>Comercial</h2>
-        <p>Soluções para negócios e presença digital.</p>
+        <p>Soluções digitais para empresas, presença on-line, sistemas web e estruturação profissional.</p>
         <span class="choice-label">Conhecer serviços comerciais <span aria-hidden="true">↗</span></span>
       </a>
-      <a class="choice" href="industrial.html">
+      <a class="choice choice-industrial" href="industrial.html">
+        <div class="choice-top" aria-hidden="true">
+          <span class="choice-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"></path>
+            </svg>
+          </span>
+          <span class="choice-tag">Engenharia &amp; Controle</span>
+        </div>
         <h2>Industrial</h2>
-        <p>Automação, instrumentação e monitoramento de processos.</p>
+        <p>Automação de processos, instrumentação, monitoramento em tempo real e soluções técnicas.</p>
         <span class="choice-label">Conhecer serviços industriais <span aria-hidden="true">↗</span></span>
       </a>
     </div>
+    <p class="help">Dúvidas sobre qual escolher? <a href="https://wa.me/5591982487263?text=Ol%C3%A1%2C%20Lucas!%20Gostaria%20de%20saber%20mais%20sobre%20seus%20servi%C3%A7os." target="_blank" rel="noopener noreferrer">Fale direto no WhatsApp</a></p>
   </main>
 </body>
 </html>
